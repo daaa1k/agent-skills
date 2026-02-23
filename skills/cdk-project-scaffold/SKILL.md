@@ -1,16 +1,23 @@
 ---
 name: cdk-project-scaffold
-description: Scaffold a new AWS CDK project with a standard toolchain.
-triggers:
-  - "create CDK project"
-  - "scaffold CDK"
-  - "new CDK project"
-  - "initialize CDK"
+description: Scaffold a new AWS CDK TypeScript project with a production-ready development environment. This skill should be used when the user wants to create a new CDK project, initialize CDK infrastructure, or set up AWS CDK with TypeScript. Triggers on phrases like "create CDK project", "scaffold CDK", "new CDK project", or "initialize CDK".
+license: MIT
+metadata:
+  author: daaa1k
+  version: "1.0.0"
 ---
 
 # CDK Project Scaffold
 
 Skill to initialize a new AWS CDK project with a standard toolchain.
+
+## When to Use This Skill
+
+Use this skill when the user:
+
+- Says "create CDK project", "scaffold CDK", "new CDK project", or "initialize CDK"
+- Wants to start a new AWS infrastructure project with TypeScript
+- Needs a production-ready CDK setup with testing and linting configured
 
 ## Toolchain Overview
 
@@ -40,7 +47,7 @@ Execute the following steps in order.
 
 ### 1. Collect Parameters
 
-Always confirm `PROJECT_NAME` with the user. If `AWS_REGION` is not specified, use `ap-northeast-1` as the default.
+Always confirm `PROJECT_NAME` with the user. If `AWS_REGION` is not specified, use `us-east-1` as the default.
 
 `STACK_NAME` is `PROJECT_NAME` converted to PascalCase.
 Example: `my-app` → `MyApp`, `gitlab-poc` → `GitlabPoc`
@@ -58,7 +65,7 @@ mkdir -p bin lib test scripts .claude
 Read each template from this skill's `assets/` directory, replace the following placeholders, and write to the project root:
 
 - `{{PROJECT_NAME}}` → value of `PROJECT_NAME`
-- `{{AWS_REGION}}` → value of `AWS_REGION` (default: `ap-northeast-1`)
+- `{{AWS_REGION}}` → value of `AWS_REGION` (default: `us-east-1`)
 
 | assets/ file | Output path |
 |-------------|-------------|

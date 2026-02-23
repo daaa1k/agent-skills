@@ -1,20 +1,20 @@
 # agent-skills
 
-A collection of reusable Claude Code agent skills. New skills will be added over time as development workflows are standardized.
+A collection of reusable agent skills compatible with the [skills CLI](https://github.com/vercel-labs/skills) (`npx skills`). New skills will be added over time as development workflows are standardized.
 
 ## Structure
 
 ```
-.agents/
-└── skills/
-    └── <skill-name>/
-        ├── SKILL.md        # Skill definition (frontmatter + instructions)
-        └── assets/         # Template files and supporting resources
+skills/
+└── <skill-name>/
+    ├── SKILL.md        # Skill metadata (frontmatter) and summary
+    ├── AGENTS.md       # Full skill instructions for agents
+    └── assets/         # Template files and supporting resources
 ```
 
 ## Skills
 
-### [`cdk-project-scaffold`](.agents/skills/cdk-project-scaffold/SKILL.md)
+### [`cdk-project-scaffold`](skills/cdk-project-scaffold/SKILL.md)
 
 Scaffolds a new AWS CDK project with a standardized TypeScript toolchain.
 
@@ -42,20 +42,32 @@ Scaffolds a new AWS CDK project with a standardized TypeScript toolchain.
 
 ## Installation
 
-Copy or symlink the `.agents/` directory into your project, or reference individual skill files as needed for your Claude Code setup.
+Install a skill into your project using the skills CLI:
+
+```bash
+npx skills add daaa1k/agent-skills@cdk-project-scaffold
+```
+
+Or install all skills globally:
+
+```bash
+npx skills add daaa1k/agent-skills -g
+```
 
 ## Adding a New Skill
 
-1. Create a directory under `.agents/skills/<skill-name>/`
-2. Write `SKILL.md` with a YAML frontmatter block:
+1. Create a directory under `skills/<skill-name>/`
+2. Write `SKILL.md` with YAML frontmatter:
    ```yaml
    ---
    name: your-skill-name
    description: Short description of what this skill does.
-   triggers:
-     - "trigger phrase one"
-     - "trigger phrase two"
+   license: MIT
+   metadata:
+     author: your-name
+     version: "1.0.0"
    ---
    ```
-3. Add any template files or assets under `assets/`
-4. Update this README with the new skill entry
+3. Write `AGENTS.md` with the full skill instructions for agents
+4. Add any template files or assets under `assets/`
+5. Update this README with the new skill entry
