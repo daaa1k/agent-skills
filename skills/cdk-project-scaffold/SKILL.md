@@ -24,7 +24,7 @@ Use this skill when the user:
 | Tool | Role |
 |------|------|
 | mise | Version management for Node, pnpm, AWS CLI, etc. |
-| pnpm | Package manager (120-day minimumReleaseAge via pnpm-workspace.yaml) |
+| pnpm | Package manager (2-day minimumReleaseAge via pnpm-workspace.yaml) |
 | TypeScript | Type-safe development (ES2020 / NodeNext) |
 | tsx | Direct TypeScript execution without compilation |
 | oxlint | Fast Rust-based linter |
