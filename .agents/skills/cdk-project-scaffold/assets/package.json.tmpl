@@ -1,0 +1,38 @@
+{
+  "name": "{{PROJECT_NAME}}",
+  "private": true,
+  "scripts": {
+    "cdk": "tsx node_modules/aws-cdk/bin/cdk",
+    "synth": "pnpm cdk synth",
+    "diff": "pnpm cdk diff",
+    "deploy": "pnpm cdk deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "knip": "knip",
+    "lint": "oxlint --fix",
+    "format": "oxfmt"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.0",
+    "aws-cdk": "^2.1106.1",
+    "knip": "^5.84.1",
+    "lint-staged": "^16.2.7",
+    "oxfmt": "^0.33.0",
+    "oxlint": "^1.48.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "lint-staged": {
+    "*.{js,ts,jsx,tsx,mjs,cjs}": [
+      "oxlint --fix",
+      "oxfmt"
+    ]
+  },
+  "packageManager": "pnpm@10.29.1",
+  "dependencies": {
+    "@aws-cdk/lambda-layer-kubectl-v31": "^2.1.0",
+    "aws-cdk-lib": "^2.239.0",
+    "constructs": "^10.5.1"
+  }
+}

@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: lint-staged
+        name: lint-staged
+        entry: pnpm lint-staged
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+      - id: knip
+        name: knip
+        entry: pnpm knip
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]

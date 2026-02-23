@@ -1,0 +1,57 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__context7__resolve-library-id",
+      "mcp__context7__get-library-docs",
+      "mcp__grep__searchGitHub",
+      "mcp__aws-knowledge__aws___get_regional_availability",
+      "mcp__aws-knowledge__aws___list_regions",
+      "mcp__aws-knowledge__aws___read_documentation",
+      "mcp__aws-knowledge__aws___recommend",
+      "mcp__aws-knowledge__aws___search_documentation",
+      "mcp__aws-api__suggest_aws_commands"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(git merge:*)",
+      "Bash(git rebase:*)",
+      "mcp__aws-api__call_aws"
+    ],
+    "deny": [
+      "Bash(cdk destroy:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secret/**)",
+      "Read(./secrets/**)",
+      "Read(./credential/**)",
+      "Read(./credentials/**)",
+      "Read(./private/**)",
+      "Read(**/*.cert)",
+      "Read(**/*.crt)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.age)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledPlugins": {
+    "claude-mem@thedotmack": true,
+    "code-simplifier@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "thedotmack": {
+      "source": {
+        "repo": "thedotmack/claude-mem",
+        "source": "github"
+      }
+    }
+  },
+  "env": {
+    "ENABLE_TOOL_SEARCH": true
+  }
+}
